@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>경희 토탈 바디 케어 · 사업 마인드맵 (D-50)</title>
+<meta name="description" content="2027-01-19 개업 기준 경희 토탈 바디 케어 사업 마인드맵 — 개업 관문·시설·자금·서비스 4대 가지" />
+<style>
+  :root{
+    --blue:#297CBE;
+    --blue-deep:#1B5A8F;
+    --blue-tint:#E4EEF6;
+    --coral:#EE5648;
+    --coral-tint:#FCE7E4;
+    --bg:#F3F1F2;
+    --card:#FFFFFF;
+    --ink:#1B2A38;
+    --ink-soft:#5A6A78;
+    --line:#CFDCE6;
+    --gray:#8A99A6;
+    --gray-tint:#EDF0F2;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(27,42,56,.06), 0 6px 18px rgba(27,42,56,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+    word-break:keep-all;
+  }
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- top dashboard ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(243,241,242,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1400px;margin:0 auto;padding:12px 18px 10px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{
+    width:34px;height:34px;border-radius:10px;flex:none;
+    background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 100%);
+    color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px;
+  }
+  .brand-txt{min-width:0}
+  .brand-txt b{display:block;font-size:15px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-txt span{display:block;font-size:11.5px;color:var(--ink-soft)}
+
+  .stats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:7px 12px;min-width:112px;box-shadow:var(--shadow);
+  }
+  .stat small{display:block;font-size:10.5px;color:var(--ink-soft);letter-spacing:.2px}
+  .stat b{display:block;font-size:15px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+  .stat.dday{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 100%);border-color:transparent;color:#fff}
+  .stat.dday small{color:rgba(255,255,255,.82)}
+  .stat .bar{height:5px;border-radius:3px;background:var(--gray-tint);margin-top:6px;overflow:hidden}
+  .stat .bar i{display:block;height:100%;border-radius:3px;background:var(--blue)}
+  .stat.coral b{color:var(--coral)}
+
+  /* ---------- controls ---------- */
+  .controls{
+    max-width:1400px;margin:0 auto;padding:0 18px 12px;
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  }
+  .search{
+    position:relative;flex:1 1 220px;max-width:320px;
+  }
+  .search input{
+    width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;
+    padding:9px 12px 9px 32px;font-size:13px;color:var(--ink);outline:none;
+    font-family:inherit;
+  }
+  .search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-tint)}
+  .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;fill:var(--gray)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+    border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;
+    transition:.15s;
+  }
+  .chip:hover{border-color:var(--blue);color:var(--blue)}
+  .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chip .n{opacity:.65;font-size:11px;margin-left:3px;font-variant-numeric:tabular-nums}
+  .spacer{flex:1}
+  .btn{
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:10px;padding:8px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;
+  }
+  .btn:hover{border-color:var(--blue);color:var(--blue)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-deep);color:#fff}
+
+  /* ---------- map ---------- */
+  .viewport{
+    max-width:1400px;margin:0 auto;padding:0 18px 40px;
+  }
+  .map{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    padding:26px 22px;
+    overflow:auto;
+  }
+  .tree{position:relative;display:inline-block;min-width:100%}
+  .links{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+  .links path{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}
+
+  .wrap{display:flex;align-items:center;position:relative}
+  .wrap > .children{
+    display:flex;flex-direction:column;justify-content:center;
+    gap:10px;padding-left:46px;position:relative;
+  }
+  .wrap.collapsed > .children{display:none}
+
+  .node{
+    position:relative;z-index:2;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:11px 13px;
+    min-width:210px;max-width:290px;
+    box-shadow:var(--shadow);
+    transition:border-color .15s, box-shadow .15s, opacity .15s, transform .15s;
+  }
+  .node:hover{border-color:var(--blue)}
+  .node .n-top{display:flex;align-items:flex-start;gap:7px}
+  .node .label{font-size:13px;font-weight:700;letter-spacing:-.3px;flex:1;line-height:1.32}
+  .node .note{font-size:11.5px;color:var(--ink-soft);margin-top:5px;line-height:1.5;font-weight:400}
+  .node .badge{
+    flex:none;font-size:10px;font-weight:700;border-radius:999px;padding:2px 7px;
+    white-space:nowrap;letter-spacing:-.2px;margin-top:1px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:6px}
+
+  /* status */
+  .st-done{border-color:var(--blue);background:linear-gradient(180deg,#fff 0%,#F5FAFE 100%)}
+  .st-done .dot{background:var(--blue)}
+  .st-done .badge{background:var(--blue);color:#fff}
+  .st-doing{border-color:#F3B9B2}
+  .st-doing .dot{background:var(--coral)}
+  .st-doing .badge{background:var(--coral-tint);color:#B93327}
+  .st-wait .dot{background:var(--gray)}
+  .st-wait .badge{background:var(--gray-tint);color:#67757F}
+
+  /* root & branch */
+  .node.root{
+    min-width:236px;max-width:250px;
+    background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 100%);
+    border:none;color:#fff;padding:16px 16px 15px;
+  }
+  .node.root .r-t{font-size:17px;font-weight:800;letter-spacing:-.5px;line-height:1.28}
+  .node.root .r-s{font-size:11.5px;color:rgba(255,255,255,.86);margin-top:6px;line-height:1.5}
+  .node.root .r-b{
+    display:inline-block;margin-top:9px;font-size:10.5px;font-weight:700;
+    background:rgba(255,255,255,.16);border-radius:999px;padding:3px 8px;
+  }
+  .node.branch{
+    min-width:236px;max-width:256px;background:var(--blue-tint);border-color:#B9D3E7;
+    padding:13px 14px 12px;
+  }
+  .node.branch .label{font-size:13.5px;color:var(--blue-deep)}
+  .node.branch .b-meta{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .node.branch .b-bar{flex:1;height:6px;border-radius:4px;background:#fff;overflow:hidden;border:1px solid #CFE0EE}
+  .node.branch .b-bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+  .node.branch .b-pct{font-size:10.5px;font-weight:700;color:var(--blue-deep);font-variant-numeric:tabular-nums}
+
+  .toggle{
+    position:absolute;right:-11px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;border-radius:50%;border:1px solid var(--line);
+    background:var(--card);color:var(--ink-soft);cursor:pointer;
+    font-size:13px;line-height:1;display:grid;place-items:center;z-index:4;
+    font-family:inherit;padding:0;
+  }
+  .toggle:hover{border-color:var(--blue);color:var(--blue)}
+  .wrap.collapsed > .node .toggle{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  /* search / filter dimming */
+  .node.dim{opacity:.24;filter:grayscale(.5)}
+  .node.hit{box-shadow:0 0 0 3px rgba(238,86,72,.28), var(--shadow);border-color:var(--coral)}
+
+  .legend{
+    display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+    font-size:11.5px;color:var(--ink-soft);
+    max-width:1400px;margin:0 auto;padding:12px 18px 0;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .legend .i-done{background:var(--blue)}
+  .legend .i-doing{background:var(--coral)}
+  .legend .i-wait{background:var(--gray)}
+
+  .foot{
+    max-width:1400px;margin:0 auto;padding:18px 18px 46px;
+    font-size:11.5px;color:var(--ink-soft);line-height:1.7;
+  }
+  .empty{
+    display:none;padding:30px 4px;color:var(--ink-soft);font-size:13px;
+  }
+  .empty.on{display:block}
+
+  /* ---------- mobile : vertical tree ---------- */
+  @media (max-width:820px){
+    .topbar-inner{padding:10px 14px 8px;gap:10px}
+    .stats{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+    .stat{min-width:0;padding:7px 10px}
+    .stat b{font-size:14px}
+    .stat.dday{grid-column:1 / -1}
+    .controls{padding:0 14px 10px}
+    .search{max-width:none}
+    .viewport{padding:0 12px 30px}
+    .map{padding:16px 12px}
+    .wrap{flex-direction:column;align-items:stretch}
+    .wrap > .children{
+      padding-left:18px;padding-top:14px;gap:9px;
+      border-left:2px solid var(--line);margin-left:12px;
+    }
+    .node{max-width:none;min-width:0;width:100%}
+    .node.root{max-width:none}
+    .toggle{right:8px;top:12px;transform:none}
+    .links{display:none}
+    .legend,.foot{padding-left:14px;padding-right:14px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">경</div>
+      <div class="brand-txt">
+        <b>경희 토탈 바디 케어</b>
+        <span>사업 마인드맵 · 2026-11-30 기준</span>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="controls">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      <input id="q" type="search" placeholder="검색 (예: 방염, 인테리어, 베드)" aria-label="마인드맵 검색" autocomplete="off" />
+    </label>
+    <div class="chips" id="filters" role="group" aria-label="상태 필터"></div>
+    <div class="spacer"></div>
+    <button class="btn" id="expand">전체 펼치기</button>
+    <button class="btn" id="collapse">전체 접기</button>
+  </div>
+</header>
+
+<div class="legend">
+  <span><i class="i-done"></i>완료</span>
+  <span><i class="i-doing"></i>진행중</span>
+  <span><i class="i-wait"></i>대기</span>
+  <span style="margin-left:auto">진행률 = 가지별 완료 항목 수</span>
+</div>
+
+<main class="viewport">
+  <div class="map" id="map">
+    <div class="tree" id="tree">
+      <svg class="links" id="links" aria-hidden="true"></svg>
+    </div>
+    <div class="empty" id="empty">조건에 맞는 항목이 없습니다.</div>
+  </div>
+</main>
+
+<footer class="foot">
+  기준일 2026-11-30 · 개업 2027-01-19(화) · 수치는 노션 <b>월1억</b>의 <a href="https://app.notion.com/p/419827bfdf62814380fced0fe75d38db" target="_blank" rel="noopener">초기자금 4,000만</a> ·
+  <a href="https://app.notion.com/p/421827bfdf628100b9dec438d8ca987b" target="_blank" rel="noopener">수입·지출 장부</a>와 같은 값입니다.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var OPEN_DATE = new Date(Date.UTC(2027,0,19));   // 2027-01-19 개업
+  var TODAY = (function(){
+    var d = new Date();
+    return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  })();
+  var DDAY = Math.ceil((OPEN_DATE.getTime() - TODAY) / 86400000);
+
+  var DATA = {
+    title: "경희 토탈 바디 케어",
+    sub: "영동읍 영동천2길 7 · 4층 99.91㎡",
+    badge: (DDAY > 0 ? "D-" + DDAY : "개업") + " · 2027-01-19(화)",
+    branches: [
+      {
+        id:"b1", label:"① 개업 관문 · 인허가 · 시공", status:"doing",
+        items:[
+          {label:"개업일 2027-01-19(화)", status:"done", note:"D-" + DDAY + " · 영동읍 영동천2길 7(계산리 690-4) 4층 · 99.91㎡"},
+          {label:"상호", status:"done", note:"등록 상호 경희 토탈 바디 케어 · 노션 브랜드 경희 미라클 바디 케어"},
+          {label:"용도변경 불필요", status:"done", note:"영동군보건소 11-20 · 제2종근린생활시설(사무소) → 체육시설, 표시변경만"},
+          {label:"방염 범위 확정", status:"done", note:"영동소방서 11-25 · 커튼·블라인드 완제품 + 벽·천장 불연재/후처리 필증 · 고무매트·데코타일 비대상"},
+          {label:"표시변경 신고", status:"wait", note:"영동군 도시건축과 · 법정 7일, 보완 포함 2~3주"},
+          {label:"체력단련장업 신고", status:"wait", note:"924305 · 시설 완비 후 체육시설사업소 · 처리 7일 · 수수료 3만 원"},
+          {label:"공수래 인테리어", status:"doing", note:"1,200만 원(부가세 포함) 4:4:2 · 11-30 18:30 계약 · 11-30~12-21 완공"},
+          {label:"간판", status:"doing", note:"청주 애드빌 견적 문의 발송(11-30 10:25) · 4층 꼭대기 3면 LED 채널 + 돌출 · 회신 대기"},
+          {label:"사업자등록", status:"wait", note:"2027-01-19 일반과세자 · 2026 하반기 부가세 공제 마감 01-20"}
+        ]
+      },
+      {
+        id:"b2", label:"② 시설 · 장비 · 용달", status:"doing",
+        items:[
+          {label:"기구 확보 9종", status:"done", note:"Gym Monster 240 · 천국의 계단 150 · 바이크 에르그 140 · 스키 에르그 130 · 마이마운틴 120 · 로잉 에르그 65 · 반신욕기 2대 29 (만 원)"},
+          {label:"MATRIX S-Drive", status:"done", note:"송도 215만 원 · 지급 완료(11-29)"},
+          {label:"에어바이크 프로 · 월볼", status:"doing", note:"구로 IXU 140만 + 16만 · 에어바이크 지급 완료(11-29 14:35) · 월볼 미지급"},
+          {label:"용달 1~5차", status:"doing", note:"1~4차 110만 원 지급 완료 · 5차 31만 원 미지급(지급 확인 필요)"},
+          {label:"시어드 슬래드러너", status:"done", note:"11-29 미구매 확정 · 지출 제외(100만 원)"},
+          {label:"마사지 베드 2대", status:"wait", note:"배대지 견적 화운 316,030원 vs 포트로직스 663,571원 · KC 인증 확인 대기"},
+          {label:"검토 중", status:"doing", note:"인바디 270 중고 · 컨셉2 스트렝스 에르그 중고 · 75~85인치 전광판"},
+          {label:"시설 공사 범위", status:"doing", note:"남녀 샤워실·탈의실 · 냉난방·전기 · 무선·스팀청소기 2종(개업 전)"}
+        ]
+      },
+      {
+        id:"b3", label:"③ 자금 · 세무 · 지원사업", status:"doing",
+        items:[
+          {label:"초기자금 4,000만 원", status:"doing", note:"확정 지출 28,559,499원(27건) · 잔여 11,440,501원(29%)"},
+          {label:"청약담보대출", status:"doing", note:"11-30 09:00 실행 · 공수래 계약금 480만 원"},
+          {label:"실업급여 · 조기재취업수당", status:"wait", note:"2027-01-04 옥천고용센터 방문 · 12개월 유지 후 약 570~590만 원"},
+          {label:"iHerb 정산", status:"done", note:"$1,333.12 PayPal 입금(11-26) · 2,302,036원 카카오뱅크 출금 진행(12-04 예정)"},
+          {label:"보증 · 채무", status:"doing", note:"충북신보·새출발기금 보증 불가 → 정상 상환 유지"},
+          {label:"2027 지원사업", status:"wait", note:"스포츠 액셀러레이팅 1순위 · 모두의 창업 2순위 · 초창패 병행"},
+          {label:"회원 부담 경감 4종", status:"done", note:"영동페이 12% · 문화비 소득공제 30% · 튼튼머니 연 5만P · 복지포인트 영수증 (문화누리 불가)"},
+          {label:"월 고정비", status:"done", note:"1,080,000원 · 임차 100만 + 관리비 8만 · 수도·전기 실비 별도"}
+        ]
+      },
+      {
+        id:"b4", label:"④ 서비스 · CRM · 협업 · 역량", status:"doing",
+        items:[
+          {label:"패시브 스트레칭 1:1", status:"done", note:"30분 4만 / 60분 7만 / 90분 10만 · 런치 15분 15,000 · 첫 체험 30분 29,000"},
+          {label:"시니어 하이록스", status:"done", note:"1개월 15만 / 2개월 28만 / 4개월 50만 · 5명 1팀"},
+          {label:"센터노트 & 팀 칼로리그", status:"doing", note:"규상 님 개발 · 개업 후 별도 사업자(724000/722005) 검토"},
+          {label:"창현 님(AT) 협업", status:"doing", note:"3단계 로드맵"},
+          {label:"자격 · 역량", status:"doing", note:"NASM-CES·SFC 결제 완료($838 · 1,128,451원) · 하버드·서울대 보류"},
+          {label:"60일 리빌딩", status:"doing", note:"5~10kg 감량 · 인바디·소마·짐몬·컨셉2 4대 데이터"}
+        ]
+      }
+    ]
+  };
+
+  var STATUS_LABEL = {done:"완료", doing:"진행중", wait:"대기"};
+  var STATUS_ORDER = ["all","done","doing","wait"];
+
+  /* ---------- build tree ---------- */
+  var tree = document.getElementById("tree");
+
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(txt != null) n.textContent = txt;
+    return n;
+  }
+
+  function makeNode(o, isRoot, isBranch){
+    var node = el("div","node " + (isRoot ? "root" : isBranch ? "branch" : "st-" + o.status));
+    if(isRoot){
+      node.appendChild(el("div","r-t", o.title));
+      node.appendChild(el("div","r-s", o.sub));
+      node.appendChild(el("div","r-b", o.badge));
+      return node;
+    }
+    var top = el("div","n-top");
+    if(!isBranch) top.appendChild(el("span","dot"));
+    top.appendChild(el("span","label", o.label));
+    if(!isBranch) top.appendChild(el("span","badge", STATUS_LABEL[o.status]));
+    node.appendChild(top);
+    if(!isBranch && o.note) node.appendChild(el("div","note", o.note));
+    return node;
+  }
+
+  function buildItems(items){
+    var frag = document.createDocumentFragment();
+    items.forEach(function(it){
+      var w = el("div","wrap");
+      w.appendChild(makeNode(it,false,false));
+      frag.appendChild(w);
+    });
+    return frag;
+  }
+
+  var rootWrap = el("div","wrap root-wrap");
+  rootWrap.appendChild(makeNode(DATA,true,false));
+  var rootChildren = el("div","children");
+
+  DATA.branches.forEach(function(b){
+    var done = b.items.filter(function(i){return i.status==="done";}).length;
+    var pct = Math.round(done / b.items.length * 100);
+
+    var w = el("div","wrap branch-wrap");
+    var node = makeNode(b,false,true);
+    node.dataset.branch = b.id;
+
+    var meta = el("div","b-meta");
+    var bar = el("div","b-bar");
+    var fill = el("i"); fill.style.width = pct + "%";
+    bar.appendChild(fill);
+    meta.appendChild(bar);
+    meta.appendChild(el("span","b-pct", done + "/" + b.items.length + " · " + pct + "%"));
+    node.appendChild(meta);
+
+    var toggle = el("button","toggle","−");
+    toggle.type = "button";
+    toggle.setAttribute("aria-label", b.label + " 접기/펼치기");
+    node.appendChild(toggle);
+
+    var children = el("div","children");
+    children.appendChild(buildItems(b.items));
+
+    w.appendChild(node);
+    w.appendChild(children);
+    rootChildren.appendChild(w);
+  });
+
+  rootWrap.appendChild(rootChildren);
+  tree.appendChild(rootWrap);
+
+  /* ---------- collapse ---------- */
+  tree.addEventListener("click", function(e){
+    var t = e.target.closest(".toggle");
+    if(!t) return;
+    var w = t.closest(".wrap");
+    w.classList.toggle("collapsed");
+    t.textContent = w.classList.contains("collapsed") ? "+" : "−";
+    drawLinks();
+  });
+
+  /* ---------- links ---------- */
+  var svg = document.getElementById("links");
+  var map = document.getElementById("map");
+
+  function isMobile(){ return window.matchMedia("(max-width:820px)").matches; }
+
+  function drawLinks(){
+    if(isMobile()){ svg.innerHTML = ""; return; }
+    var treeRect = tree.getBoundingClientRect();
+    var d = "";
+    var wraps = tree.querySelectorAll(".wrap");
+    Array.prototype.forEach.call(wraps, function(w){
+      var kids = w.querySelector(":scope > .children");
+      if(!kids || w.classList.contains("collapsed")) return;
+      var parentNode = w.querySelector(":scope > .node");
+      if(!parentNode) return;
+      var pr = parentNode.getBoundingClientRect();
+      var x1 = pr.right - treeRect.left;
+      var y1 = pr.top - treeRect.top + pr.height/2;
+      Array.prototype.forEach.call(kids.children, function(c){
+        var cn = c.querySelector(":scope > .node");
+        if(!cn) return;
+        var cr = cn.getBoundingClientRect();
+        var x2 = cr.left - treeRect.left;
+        var y2 = cr.top - treeRect.top + cr.height/2;
+        var dx = Math.max(18, (x2 - x1) * 0.48);
+        d += "M" + x1.toFixed(1) + " " + y1.toFixed(1) +
+             " C" + (x1+dx).toFixed(1) + " " + y1.toFixed(1) + " " +
+             (x2-dx).toFixed(1) + " " + y2.toFixed(1) + " " +
+             x2.toFixed(1) + " " + y2.toFixed(1);
+      });
+    });
+    svg.setAttribute("viewBox", "0 0 " + tree.offsetWidth + " " + tree.offsetHeight);
+    svg.style.width = tree.offsetWidth + "px";
+    svg.style.height = tree.offsetHeight + "px";
+    var path = document.createElementNS("http://www.w3.org/2000/svg","path");
+    path.setAttribute("d", d || "M0 0");
+    svg.innerHTML = "";
+    svg.appendChild(path);
+  }
+
+  /* ---------- dashboard ---------- */
+  var statsEl = document.getElementById("stats");
+
+  function money(n){ return n.toLocaleString("ko-KR"); }
+
+  function buildStats(){
+    var all = [];
+    DATA.branches.forEach(function(b){ b.items.forEach(function(i){ all.push(i); }); });
+    var done = all.filter(function(i){return i.status==="done";}).length;
+    var doing = all.filter(function(i){return i.status==="doing";}).length;
+    var wait = all.filter(function(i){return i.status==="wait";}).length;
+    var pct = Math.round(done / all.length * 100);
+
+    statsEl.innerHTML =
+      '<div class="stat dday"><small>개업까지</small><b>' +
+        (DDAY > 0 ? "D-" + DDAY : "개업일") + '</b><small>2027-01-19(화)</small></div>' +
+      '<div class="stat"><small>확정 지출</small><b>' + money(28559499) + '원</b><small>27건</small></div>' +
+      '<div class="stat coral"><small>잔여 한도 / 4,000만</small><b>' + money(11440501) + '원</b>' +
+        '<div class="bar"><i style="width:' + Math.round(11440501/40000000*100) + '%"></i></div></div>' +
+      '<div class="stat"><small>개업 관문 진행률</small><b>' + done + ' / ' + all.length + ' · ' + pct + '%</b>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+
+    window.__statusCounts = {all: all.length, done: done, doing: doing, wait: wait};
+  }
+
+  /* ---------- filters ---------- */
+  var filtersEl = document.getElementById("filters");
+  var activeStatus = "all";
+
+  function buildFilters(){
+    STATUS_ORDER.forEach(function(s){
+      var b = el("button","chip", s === "all" ? "전체" : STATUS_LABEL[s]);
+      b.type = "button";
+      b.dataset.status = s;
+      b.setAttribute("aria-pressed", s === activeStatus ? "true" : "false");
+      filtersEl.appendChild(b);
+    });
+    var counts = window.__statusCounts;
+    Array.prototype.forEach.call(filtersEl.children, function(chip){
+      var s = chip.dataset.status;
+      chip.appendChild(el("span","n", " " + counts[s]));
+    });
+  }
+
+  filtersEl.addEventListener("click", function(e){
+    var chip = e.target.closest(".chip");
+    if(!chip) return;
+    activeStatus = chip.dataset.status;
+    Array.prototype.forEach.call(filtersEl.children, function(c){
+      c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+    });
+    applyFilters();
+  });
+
+  var qEl = document.getElementById("q");
+  var emptyEl = document.getElementById("empty");
+
+  function applyFilters(){
+    var q = (qEl.value || "").trim().toLowerCase();
+    var anyVisible = false;
+
+    DATA.branches.forEach(function(b){
+      var branchWrap = tree.querySelector('.branch-wrap [data-branch="' + b.id + '"]').closest(".wrap");
+      var branchHasHit = false;
+
+      Array.prototype.forEach.call(branchWrap.querySelectorAll(":scope > .children > .wrap"), function(w, idx){
+        var it = b.items[idx];
+        var node = w.querySelector(".node");
+        var hay = (it.label + " " + (it.note || "")).toLowerCase();
+        var textOk = !q || hay.indexOf(q) !== -1;
+        var statusOk = activeStatus === "all" || it.status === activeStatus;
+        var show = textOk && statusOk;
+
+        node.classList.toggle("dim", !show);
+        node.classList.toggle("hit", !!q && textOk && show);
+        if(show) { anyVisible = true; branchHasHit = true; }
+      });
+
+      var bnode = branchWrap.querySelector(":scope > .node");
+      if(q || activeStatus !== "all"){
+        bnode.classList.toggle("dim", !branchHasHit);
+        // open collapsed branches that hold matches
+        if(branchHasHit && branchWrap.classList.contains("collapsed")){
+          branchWrap.classList.remove("collapsed");
+          var t = bnode.querySelector(".toggle"); if(t) t.textContent = "−";
+        }
+      } else {
+        bnode.classList.remove("dim");
+      }
+    });
+
+    emptyEl.classList.toggle("on", !anyVisible);
+
+    // root node dims only when nothing matches
+    var rootNode = tree.querySelector(".node.root");
+    if(rootNode) rootNode.classList.toggle("dim", (q || activeStatus !== "all") && !anyVisible);
+
+    drawLinks();
+  }
+
+  qEl.addEventListener("input", applyFilters);
+  qEl.addEventListener("keydown", function(e){ if(e.key === "Escape"){ qEl.value = ""; applyFilters(); } });
+
+  /* ---------- expand / collapse all ---------- */
+  document.getElementById("expand").addEventListener("click", function(){
+    Array.prototype.forEach.call(tree.querySelectorAll(".wrap"), function(w){
+      if(w.querySelector(":scope > .children")){
+        w.classList.remove("collapsed");
+        var t = w.querySelector(":scope > .node > .toggle"); if(t) t.textContent = "−";
+      }
+    });
+    drawLinks();
+  });
+  document.getElementById("collapse").addEventListener("click", function(){
+    Array.prototype.forEach.call(tree.querySelectorAll(".branch-wrap"), function(w){
+      w.classList.add("collapsed");
+      var t = w.querySelector(":scope > .node > .toggle"); if(t) t.textContent = "+";
+    });
+    // keep first branch open so the page is not empty
+    var first = tree.querySelector(".branch-wrap");
+    if(first){
+      first.classList.remove("collapsed");
+      var t2 = first.querySelector(":scope > .node > .toggle"); if(t2) t2.textContent = "−";
+    }
+    drawLinks();
+  });
+
+  /* ---------- init ---------- */
+  buildStats();
+  buildFilters();
+
+  var raf = 0;
+  function schedule(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(drawLinks); }
+  window.addEventListener("resize", schedule);
+  window.addEventListener("load", drawLinks);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawLinks);
+  setTimeout(drawLinks, 60);
+  setTimeout(drawLinks, 400);
+})();
+</script>
+</body>
+</html>
