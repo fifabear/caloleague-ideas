@@ -514,6 +514,17 @@
 
     emptyEl.classList.toggle("on", !anyVisible);
     rootNode.classList.toggle("dim", (!!q || activeStatus !== "all") && !anyVisible);
+
+    if(q.length >= 2){
+      var firstHit = tree.querySelector(".node.hit");
+      if(firstHit){
+        var fr = firstHit.getBoundingClientRect();
+        if(fr.top < 120 || fr.bottom > window.innerHeight - 20){
+          firstHit.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+      }
+    }
+
     drawLinks();
   }
 
