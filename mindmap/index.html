@@ -262,7 +262,7 @@
         items:[
           {label:"기구 확보 9종", status:"done", note:"중고 확보 완료 · Gym Monster · 천국의 계단 · 바이크 에르그 · 스키 에르그 · 마이마운틴 · 로잉 에르그 · 반신욕기 2대"},
           {label:"MATRIX S-Drive", status:"done", note:"송도 인피에잇 · 지급 완료(11-29)"},
-          {label:"에어바이크 프로 · 월볼", status:"doing", note:"구로 IXU · 에어바이크 지급 완료(11-29 14:35) · 월볼 미지급"},
+          {label:"에어바이크 프로", status:"done", note:"구로 IXU · 지급 완료(11-29 14:35) · 월볼 4개는 미구매(지출 제외)"},
           {label:"용달 1~5차", status:"done", note:"1~4차 지급 완료 · 5차 지급 완료(11-29 18:20 · 송도·구로·역삼 → 영동)"},
           {label:"시어드 슬래드러너", status:"done", note:"11-29 미구매 확정 · 지출 제외"},
           {label:"마사지 베드 2대", status:"wait", note:"배대지 견적 비교(화운 vs 포트로직스) · KC 인증 확인 대기"},
@@ -273,7 +273,7 @@
       {
         id:"b3", label:"③ 자금 · 세무 · 지원사업",
         items:[
-          {label:"초기자금 4,000만 원", status:"doing", note:"확정 지출 28,439,499원(27건) · 잔여 11,560,501원(29%)"},
+          {label:"초기자금 4,000만 원", status:"doing", note:"확정 지출 28,279,499원(26건) · 잔여 11,720,501원(29%)"},
           {label:"청약담보대출", status:"doing", note:"11-30 09:00 실행 · 공수래 계약금 480만 원"},
           {label:"실업급여 · 조기재취업수당", status:"wait", note:"2027-01-04 옥천고용센터 방문 · 12개월 유지 후 약 570~590만 원"},
           {label:"iHerb 정산", status:"done", note:"$1,333.12 PayPal 입금(11-26) · 2,302,036원 카카오뱅크 출금 진행(12-04 예정)"},
@@ -456,9 +456,9 @@
 
   statsEl.innerHTML =
     '<div class="stat dday"><small>개업까지</small><b>' + DLABEL + '</b><small>2027-01-19(화)</small></div>' +
-    '<div class="stat"><small>확정 지출 (11월)</small><b>' + money(28439499) + '원</b><small>27건 · 실지급 16,279,499</small></div>' +
-    '<div class="stat coral"><small>잔여 한도 / 4,000만</small><b>' + money(11560501) + '원</b>' +
-      '<div class="bar"><i style="width:' + Math.round(11560501 / 40000000 * 100) + '%"></i></div></div>' +
+    '<div class="stat"><small>확정 지출 (11월)</small><b>' + money(28279499) + '원</b><small>26건 · 실지급 16,279,499</small></div>' +
+    '<div class="stat coral"><small>잔여 한도 / 4,000만</small><b>' + money(11720501) + '원</b>' +
+      '<div class="bar"><i style="width:' + Math.round(11720501 / 40000000 * 100) + '%"></i></div></div>' +
     '<div class="stat"><small>개업 관문 진행률</small><b>' + COUNTS.done + ' / ' + COUNTS.all + ' · ' + PCT + '%</b>' +
       '<div class="bar"><i style="width:' + PCT + '%"></i></div></div>';
 
