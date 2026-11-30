@@ -260,20 +260,20 @@
       {
         id:"b2", label:"② 시설 · 장비 · 용달",
         items:[
-          {label:"기구 확보 9종", status:"done", note:"Gym Monster 240 · 천국의 계단 150 · 바이크 에르그 140 · 스키 에르그 130 · 마이마운틴 120 · 로잉 에르그 65 · 반신욕기 2대 29 (만 원)"},
-          {label:"MATRIX S-Drive", status:"done", note:"송도 215만 원 · 지급 완료(11-29)"},
-          {label:"에어바이크 프로 · 월볼", status:"doing", note:"구로 IXU 140만 + 16만 · 에어바이크 지급 완료(11-29 14:35) · 월볼 미지급"},
-          {label:"용달 1~5차", status:"doing", note:"1~4차 110만 원 지급 완료 · 5차 31만 원 미지급(지급 확인 필요)"},
-          {label:"시어드 슬래드러너", status:"done", note:"11-29 미구매 확정 · 지출 제외(100만 원)"},
-          {label:"마사지 베드 2대", status:"wait", note:"배대지 견적 화운 316,030원 vs 포트로직스 663,571원 · KC 인증 확인 대기"},
-          {label:"검토 중", status:"doing", note:"인바디 270 중고 · 컨셉2 스트렝스 에르그 중고 · 75~85인치 전광판"},
+          {label:"기구 확보 9종", status:"done", note:"중고 확보 완료 · Gym Monster · 천국의 계단 · 바이크 에르그 · 스키 에르그 · 마이마운틴 · 로잉 에르그 · 반신욕기 2대"},
+          {label:"MATRIX S-Drive", status:"done", note:"송도 인피에잇 · 지급 완료(11-29)"},
+          {label:"에어바이크 프로 · 월볼", status:"doing", note:"구로 IXU · 에어바이크 지급 완료(11-29 14:35) · 월볼 미지급"},
+          {label:"용달 1~5차", status:"done", note:"1~4차 지급 완료 · 5차 지급 완료(11-29 18:20 · 송도·구로·역삼 → 영동)"},
+          {label:"시어드 슬래드러너", status:"done", note:"11-29 미구매 확정 · 지출 제외"},
+          {label:"마사지 베드 2대", status:"wait", note:"배대지 견적 비교(화운 vs 포트로직스) · KC 인증 확인 대기"},
+          {label:"검토 중", status:"doing", note:"인바디 중고 · 컨셉2 스트렝스 에르그 중고 · 75~85인치 전광판"},
           {label:"시설 공사 범위", status:"doing", note:"남녀 샤워실·탈의실 · 냉난방·전기 · 무선·스팀청소기 2종(개업 전)"}
         ]
       },
       {
         id:"b3", label:"③ 자금 · 세무 · 지원사업",
         items:[
-          {label:"초기자금 4,000만 원", status:"doing", note:"확정 지출 28,559,499원(27건) · 잔여 11,440,501원(29%)"},
+          {label:"초기자금 4,000만 원", status:"doing", note:"확정 지출 28,439,499원(27건) · 잔여 11,560,501원(29%)"},
           {label:"청약담보대출", status:"doing", note:"11-30 09:00 실행 · 공수래 계약금 480만 원"},
           {label:"실업급여 · 조기재취업수당", status:"wait", note:"2027-01-04 옥천고용센터 방문 · 12개월 유지 후 약 570~590만 원"},
           {label:"iHerb 정산", status:"done", note:"$1,333.12 PayPal 입금(11-26) · 2,302,036원 카카오뱅크 출금 진행(12-04 예정)"},
@@ -286,7 +286,7 @@
       {
         id:"b4", label:"④ 서비스 · CRM · 협업 · 역량",
         items:[
-          {label:"패시브 스트레칭 1:1", status:"done", note:"30분 4만 / 60분 7만 / 90분 10만 · 런치 15분 15,000 · 첫 체험 30분 29,000"},
+          {label:"패시브 스트레칭 1:1", status:"done", note:"60분 7만 / 90분 10만 / 120분 12만 · 런치 15분 15,000 · 첫 체험 30분 29,000(회원가입 필수)"},
           {label:"시니어 하이록스", status:"done", note:"1개월 15만 / 2개월 28만 / 4개월 50만 · 5명 1팀"},
           {label:"센터노트 & 팀 칼로리그", status:"doing", note:"규상 님 개발 · 개업 후 별도 사업자(724000/722005) 검토"},
           {label:"창현 님(AT) 협업", status:"doing", note:"3단계 로드맵"},
@@ -456,9 +456,9 @@
 
   statsEl.innerHTML =
     '<div class="stat dday"><small>개업까지</small><b>' + DLABEL + '</b><small>2027-01-19(화)</small></div>' +
-    '<div class="stat"><small>확정 지출 (11월)</small><b>' + money(28559499) + '원</b><small>27건 · 실지급 16,089,499</small></div>' +
-    '<div class="stat coral"><small>잔여 한도 / 4,000만</small><b>' + money(11440501) + '원</b>' +
-      '<div class="bar"><i style="width:' + Math.round(11440501 / 40000000 * 100) + '%"></i></div></div>' +
+    '<div class="stat"><small>확정 지출 (11월)</small><b>' + money(28439499) + '원</b><small>27건 · 실지급 16,279,499</small></div>' +
+    '<div class="stat coral"><small>잔여 한도 / 4,000만</small><b>' + money(11560501) + '원</b>' +
+      '<div class="bar"><i style="width:' + Math.round(11560501 / 40000000 * 100) + '%"></i></div></div>' +
     '<div class="stat"><small>개업 관문 진행률</small><b>' + COUNTS.done + ' / ' + COUNTS.all + ' · ' + PCT + '%</b>' +
       '<div class="bar"><i style="width:' + PCT + '%"></i></div></div>';
 
