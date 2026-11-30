@@ -81,12 +81,12 @@
     position:relative;background:var(--card);border:1px solid var(--line);
     border-radius:18px;box-shadow:var(--shadow);padding:24px 20px;overflow:auto;
   }
-  .tree{position:relative;display:flex;align-items:center;gap:26px;min-width:max-content}
+  .tree{position:relative;display:flex;flex-direction:column;align-items:center;min-width:max-content}
   .links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
   .links path{fill:none;stroke:#B7C9D8;stroke-width:2;stroke-linecap:round}
   .links circle{fill:#B7C9D8}
 
-  .limbs{display:flex;align-items:flex-start;gap:22px}
+  .limbs{display:flex;align-items:flex-start;gap:22px;margin-top:52px}
   .limb{display:flex;flex-direction:column;gap:9px;width:250px}
   .limb .items{display:flex;flex-direction:column;gap:9px;margin-left:16px;position:relative}
 
@@ -112,15 +112,14 @@
   .st-wait .badge{background:var(--gray-tint);color:#67757F}
 
   .node.root{
-    width:246px;flex:none;
+    width:min(560px,100%);
     background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 100%);
-    border:none;color:#fff;padding:18px 16px 16px;
+    border:none;color:#fff;padding:16px 20px 15px;text-align:center;
   }
-  .node.root .r-t{font-size:17px;font-weight:800;letter-spacing:-.5px;line-height:1.28}
-  .node.root .r-s{font-size:11.5px;color:rgba(255,255,255,.86);margin-top:7px;line-height:1.55}
-  .node.root .r-b{display:inline-block;margin-top:11px;font-size:11px;font-weight:700;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 9px}
-  .node.root .r-h{height:1px;background:rgba(255,255,255,.22);margin:13px 0 10px}
-  .node.root .r-k{font-size:10.8px;color:rgba(255,255,255,.9);line-height:1.75}
+  .node.root .r-t{font-size:19px;font-weight:800;letter-spacing:-.6px;line-height:1.25}
+  .node.root .r-s{font-size:11.8px;color:rgba(255,255,255,.86);margin-top:5px;line-height:1.5}
+  .node.root .r-b{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px}
+  .node.root .r-k{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:10.8px;color:rgba(255,255,255,.9);margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.22)}
 
   .node.branch{background:var(--blue-tint);border-color:#B9D3E7;padding:12px 13px 11px;width:100%}
   .node.branch .label{font-size:13px;color:var(--blue-deep)}
@@ -165,7 +164,8 @@
     .map{padding:14px 12px}
     .tree{display:block;min-width:0}
     .links{display:none}
-    .node.root{width:100%}
+    .node.root{width:100%;text-align:left}
+    .node.root .r-k{justify-content:flex-start;gap:8px}
     .limbs{display:block;margin-top:14px}
     .limb{width:100%;margin-bottom:12px}
     .limb .items{margin-left:14px;border-left:2px solid var(--line);padding-left:0}
@@ -317,9 +317,8 @@
   rootNode.appendChild(el("div","r-t", DATA.title));
   rootNode.appendChild(el("div","r-s", DATA.sub));
   rootNode.appendChild(el("div","r-b", DATA.badge));
-  rootNode.appendChild(el("div","r-h"));
   var keysBox = el("div","r-k");
-  DATA.keys.forEach(function(k){ keysBox.appendChild(el("div", null, "· " + k)); });
+  DATA.keys.forEach(function(k){ keysBox.appendChild(el("span", null, k)); });
   rootNode.appendChild(keysBox);
   tree.appendChild(rootNode);
 
@@ -388,8 +387,8 @@
 
     var tr = tree.getBoundingClientRect();
     var rr = rootNode.getBoundingClientRect();
-    var rootX = rr.right - tr.left;
-    var rootY = rr.top - tr.top + rr.height / 2;
+    var rootX = rr.left - tr.left + rr.width / 2;
+    var rootY = rr.bottom - tr.top;
 
     var d = "";
     var circles = "";
@@ -397,20 +396,20 @@
     Array.prototype.forEach.call(tree.querySelectorAll(".limb"), function(limb){
       var bnode = limb.querySelector(".node.branch");
       var br = bnode.getBoundingClientRect();
-      var bx = br.left - tr.left;
-      var by = br.top - tr.top + br.height / 2;
+      var bx = br.left - tr.left + br.width / 2;
+      var by = br.top - tr.top;
 
-      // root -> branch
-      var dx = Math.max(20, (bx - rootX) * 0.5);
+      // root -> branch (vertical fan)
+      var dy = Math.max(16, (by - rootY) * 0.55);
       d += "M" + rootX.toFixed(1) + " " + rootY.toFixed(1) +
-           " C" + (rootX + dx).toFixed(1) + " " + rootY.toFixed(1) + " " +
-           (bx - dx).toFixed(1) + " " + by.toFixed(1) + " " +
+           " C" + rootX.toFixed(1) + " " + (rootY + dy).toFixed(1) + " " +
+           bx.toFixed(1) + " " + (by - dy).toFixed(1) + " " +
            bx.toFixed(1) + " " + by.toFixed(1);
 
       if(limb.classList.contains("collapsed")) return;
 
       // branch -> items spine
-      var spineX = br.left - tr.left + 6;
+      var spineX = br.left - tr.left + 8;
       var items = Array.prototype.slice.call(limb.querySelectorAll(".items > .node"));
       if(!items.length) return;
 
@@ -419,9 +418,9 @@
       var topY = br.bottom - tr.top;
       var endY = last.top - tr.top + last.height / 2;
 
-      d += "M" + (br.left - tr.left + 20).toFixed(1) + " " + topY.toFixed(1) +
-           " L" + spineX.toFixed(1) + " " + (topY + 12).toFixed(1);
-      d += "M" + spineX.toFixed(1) + " " + (topY + 12).toFixed(1) +
+      d += "M" + (br.left - tr.left + 26).toFixed(1) + " " + topY.toFixed(1) +
+           " L" + spineX.toFixed(1) + " " + (topY + 10).toFixed(1);
+      d += "M" + spineX.toFixed(1) + " " + (topY + 10).toFixed(1) +
            " L" + spineX.toFixed(1) + " " + endY.toFixed(1);
 
       items.forEach(function(item){
