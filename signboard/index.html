@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>간판 견적 현황 | 경희 토탈 바디 케어</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root{
+      --bg:#f4f5f7; --panel:#ffffff; --line:#e6e8ec; --text:#181a1f; --muted:#6b7280;
+      --accent:#EE5648; --blue:#297CBE; --ok:#16a34a; --warn:#d97706; --bad:#dc2626;
+      --ok-bg:#dcfce7; --warn-bg:#fef3c7; --bad-bg:#fee2e2; --blue-bg:#e0f2fe; --gray-bg:#f3f4f6;
+      --r:14px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+    .layout{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+    .sidebar{background:#111827;color:#e5e7eb;padding:24px 16px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+    .brand{padding:0 8px}
+    .brand .tag{font-size:11px;font-weight:700;color:#fca5a5;letter-spacing:.06em;text-transform:uppercase}
+    .brand h1{font-size:18px;margin:4px 0 0;color:#fff;font-weight:800}
+    .brand p{font-size:12px;color:#9ca3af;margin:4px 0 0}
+    .nav{display:flex;flex-direction:column;gap:4px}
+    .nav a{color:#d1d5db;text-decoration:none;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+    .nav a:hover,.nav a.active{background:rgba(255,255,255,.1);color:#fff}
+    .nav-sep{height:1px;background:rgba(255,255,255,.1);margin:6px 8px}
+    .pill{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.12);color:#f3f4f6}
+    .side-foot{margin-top:auto;padding:12px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px;color:#9ca3af;line-height:1.55}
+    .side-foot b{color:#fff;display:block;margin-bottom:4px}
+    .main{padding:28px 32px 60px;max-width:1240px;width:100%;margin:0 auto}
+    .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px}
+    .head h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+    .head .sub{font-size:13px;color:var(--muted);margin:4px 0 0}
+    .btn{border:1px solid var(--line);background:#fff;color:var(--text);padding:8px 13px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+    .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+    .k-label{font-size:12px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+    .k-val{font-size:22px;font-weight:800;margin:6px 0 2px;letter-spacing:-.02em}
+    .k-desc{font-size:12px;color:var(--muted)}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px}
+    .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+    .card-head h3{margin:0;font-size:17px;font-weight:800}
+    .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+    .b-ok{background:var(--ok-bg);color:var(--ok)}
+    .b-warn{background:var(--warn-bg);color:var(--warn)}
+    .b-bad{background:var(--bad-bg);color:var(--bad)}
+    .b-blue{background:var(--blue-bg);color:var(--blue)}
+    .b-gray{background:var(--gray-bg);color:var(--muted)}
+    .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .photo{background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+    .photo img{width:100%;height:150px;object-fit:cover;border-radius:6px;display:block}
+    .photo span{display:block;font-size:12px;color:var(--muted);margin-top:6px;font-weight:600}
+    .filters{display:flex;gap:6px;flex-wrap:wrap}
+    .chip{border:1px solid var(--line);background:#fff;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted)}
+    .chip.on{background:#111827;color:#fff;border-color:#111827}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}
+    th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:10px;border-bottom:1px solid var(--line);background:#fafafa;white-space:nowrap}
+    td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+    tr:last-child td{border-bottom:none}
+    .callout{border-radius:12px;padding:14px 16px;font-size:13.5px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;margin-bottom:14px}
+    @media(max-width:960px){
+      .layout{grid-template-columns:1fr}
+      .sidebar{position:static;height:auto}
+      .kpis{grid-template-columns:repeat(2,1fr)}
+      .photos{grid-template-columns:repeat(2,1fr)}
+      .main{padding:18px 16px 40px}
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="tag">경희 토탈 바디 케어</div>
+      <h1>간판 견적 현황</h1>
+      <p>영동읍 영동천2길 7 · 4층</p>
+    </div>
+    <nav class="nav">
+      <a href="#summary" class="active">한눈에 보기 <span class="pill">16곳</span></a>
+      <a href="#photos">첨부 외관 사진 <span class="pill">4장</span></a>
+      <a href="#list">업체별 발송·통화 <span class="pill">진행 중</span></a>
+      <div class="nav-sep"></div>
+      <a href="../bed/">🚢 베드 운송 페이지로 →</a>
+    </nav>
+    <div class="side-foot">
+      <b>시공 조건</b>
+      4층 LED 채널 2~3면 + 돌출형<br>
+      스카이차 고소작업 포함<br>
+      최종 갱신: 2026-12-02 13:47
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="head" id="summary">
+      <div>
+        <h2>간판 견적 · 전화 확인 현황</h2>
+        <p class="sub">충북 영동군 영동읍 영동천2길 7, 4층 체력단련장 · 전화 및 홈페이지 폼 순차 진행 중</p>
+      </div>
+      <div>
+        <a class="btn" href="../bed/">🚢 베드 운송 페이지 보기</a>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="k-label"><span>총 접촉 업체</span><span class="badge b-blue">충청권</span></div>
+        <div class="k-val">16곳</div>
+        <div class="k-desc">11/30 4곳 + 12/02 12곳</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label"><span>견적 논의 가능</span><span class="badge b-ok">핵심 2곳</span></div>
+        <div class="k-val">디팀 · 해피</div>
+        <div class="k-desc">디팀(사이즈 요청) · 충주해피(사진 재발송)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label"><span>추가 접촉 중</span><span class="badge b-warn">전화·폼</span></div>
+        <div class="k-val">순차 진행</div>
+        <div class="k-desc">미회신 업체 전화 + 홈페이지 폼 접수 중</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label"><span>확정 필요 사항</span><span class="badge b-gray">디팀 질문</span></div>
+        <div class="k-val">사이즈 · 문구</div>
+        <div class="k-desc">상호/문구 수량 확정 시 가견적 가능</div>
+      </div>
+    </div>
+
+    <div class="card" id="photos">
+      <div class="card-head">
+        <h3>발송에 첨부한 건물 외관 사진 4장</h3>
+        <span class="badge b-ok">전 건 첨부</span>
+      </div>
+      <div class="photos">
+        <div class="photo"><img src="img/01_하천쪽_4층전면.png" alt="하천쪽 4층 전면" /><span>01. 하천쪽 4층 전면</span></div>
+        <div class="photo"><img src="img/02_도로쪽_상단.png" alt="도로쪽 상단" /><span>02. 도로쪽 상단</span></div>
+        <div class="photo"><img src="img/03_도로쪽_전경.png" alt="도로쪽 전경" /><span>03. 도로쪽 전경</span></div>
+        <div class="photo"><img src="img/04_좌측면_사용자촬영.jpg" alt="좌측면" /><span>04. 좌측면 촬영</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="list">
+      <div class="card-head">
+        <h3>전체 16곳 발송 · 통화 현황</h3>
+        <div class="filters">
+          <button class="chip on" onclick="filterTbl('all',this)">전체 16</button>
+          <button class="chip" onclick="filterTbl('active',this)">진전/회신 4</button>
+          <button class="chip" onclick="filterTbl('wait',this)">대기/미통화 12</button>
+        </div>
+      </div>
+      <div class="callout">
+        <b>현재까지 핵심 진전</b><br>
+        · <b>디팀(대전)</b>: 09:45 메일 회신 — 사이즈·문구 수량 확정 시 견적 산출 가능 (스카이 실측 시 출장비 별도)<br>
+        · <b>충주해피광고</b>: 13:46 통화 성공 — 영동 출장 가능, 이메일 오타(<code>ganpanman@naver.com</code>) 확인해 사진 4장 재발송 중<br>
+        · <b>스타애드(대전)</b>: 13:46 통화 — 새벽 메일 확인해 보겠다고 답변 · <b>이너사인(청주)</b>: 메일 수신 확인
+      </div>
+      <div class="table-wrap">
+        <table id="sbTbl">
+          <thead>
+            <tr><th>업체명</th><th>지역 · 연락처</th><th>상태</th><th>진행 메모</th></tr>
+          </thead>
+          <tbody>
+            <tr data-cat="active">
+              <td><b>디팀</b></td>
+              <td>대전 유성구 · 070-8888-0770<br><span style="font-size:12px;color:var(--muted)">d_team@naver.com</span></td>
+              <td><span class="badge b-ok">메일 회신</span></td>
+              <td>09:45 회신: 간판 사이즈·문구 수량 확정 요청 (스카이 실측 시 출장비 별도)</td>
+            </tr>
+            <tr data-cat="active">
+              <td><b>충주해피광고</b></td>
+              <td>충북 충주 · 010-7499-3044<br><span style="font-size:12px;color:var(--muted)">ganpanman@naver.com</span></td>
+              <td><span class="badge b-ok">통화 성공</span></td>
+              <td>영동 출장 가능, 사이즈 봐야 견적 가능 → 정확한 이메일(<code>ganpanman</code>)로 재발송 중</td>
+            </tr>
+            <tr data-cat="active">
+              <td><b>스타애드</b></td>
+              <td>대전 유성구 · 042-825-5955<br><span style="font-size:12px;color:var(--muted)">starad0012@naver.com</span></td>
+              <td><span class="badge b-blue">통화 완료</span></td>
+              <td>13:46 통화: 새벽 메일(사진 4장) 확인해 보겠다고 답함</td>
+            </tr>
+            <tr data-cat="active">
+              <td><b>이너사인 디자인 스튜디오</b></td>
+              <td>충북 청주 · 010-4221-0755<br><span style="font-size:12px;color:var(--muted)">modesign00@naver.com</span></td>
+              <td><span class="badge b-blue">메일 확인</span></td>
+              <td>13:45 통화: 새벽 메일 수신 확인(출장 문의 중 통화 종료)</td>
+            </tr>
+            <tr data-cat="wait">
+              <td><b>청주간판 애드스토리</b></td>
+              <td>충북 청주 · 043-266-9428<br><span style="font-size:12px;color:var(--muted)">adstorys@naver.com</span></td>
+              <td><span class="badge b-warn">폼 접수 중</span></td>
+              <td>11/30 메일 · 전화 부재중 → 홈페이지 견적 폼 사진첨부 접수 진행 중</td>
+            </tr>
+            <tr data-cat="wait">
+              <td><b>(주)수산나디자인</b></td>
+              <td>대전 · 042-541-0171<br><span style="font-size:12px;color:var(--muted)">sujin4003@hanmail.net</span></td>
+              <td><span class="badge b-warn">폼 접수 중</span></td>
+              <td>11/30 메일 · 전화 조기종료 → 홈페이지 견적 폼 사진첨부 접수 진행 중</td>
+            </tr>
+            <tr data-cat="wait">
+              <td><b>청주간판 애드빌</b></td>
+              <td>충북 청주 · 오픈채팅<br><span style="font-size:12px;color:var(--muted)">ad_bill@naver.com</span></td>
+              <td><span class="badge b-gray">번호 오류</span></td>
+              <td>11/30 메일 발송, 등록 번호(010-4000-5463)는 타 기관 연결</td>
+            </tr>
+            <tr data-cat="wait">
+              <td><b>간판브로</b></td>
+              <td>010-7430-9810<br><span style="font-size:12px;color:var(--muted)">ganpanbro@gmail.com</span></td>
+              <td><span class="badge b-gray">대기</span></td>
+              <td>11/30 메일 발송, 전화 7초 만에 종료</td>
+            </tr>
+            <tr data-cat="wait">
+              <td><b>다오디자인</b></td>
+              <td>충북 청주 · 043-222-5594<br><span style="font-size:12px;color:var(--muted)">2225594@naver.com</span></td>
+              <td><span class="badge b-gray">부재중</span></td>
+              <td>12/02 새벽 메일 발송, 전화 연결 안 됨</td>
+            </tr>
+            <tr data-cat="wait">
+              <td><b>(주)싸인아트컴퍼니</b></td>
+              <td>대전 유성구 · 042-525-8025<br><span style="font-size:12px;color:var(--muted)">woodsd@naver.com</span></td>
+              <td><span class="badge b-gray">조기종료</span></td>
+              <td>12/02 새벽 메일 발송, 전화 17초 만에 종료</td>
+            </tr>
+            <tr data-cat="wait">
+              <td><b>주식회사 위메이크</b></td>
+              <td>대전 서구 · 042-255-0011<br><span style="font-size:12px;color:var(--muted)">wemake_@naver.com</span></td>
+              <td><span class="badge b-gray">부재중</span></td>
+              <td>12/02 새벽 메일 발송, 전화 타임아웃</td>
+            </tr>
+            <tr data-cat="wait"><td><b>주식회사 우강테크</b></td><td>대전 대덕구 · 042-621-7982</td><td><span class="badge b-warn">전화 중</span></td><td>12/02 새벽 메일 발송, 현재 통화 시도 중</td></tr>
+            <tr data-cat="wait"><td><b>애드큐</b></td><td>충남 천안 · 041-555-3172</td><td><span class="badge b-warn">전화 중</span></td><td>12/02 새벽 메일 발송, 현재 통화 시도 중</td></tr>
+            <tr data-cat="wait"><td><b>픽셀디자인</b></td><td>충남 천안 · 010-6490-7741</td><td><span class="badge b-gray">대기</span></td><td>12/02 새벽 메일 발송, 순차 전화 예정</td></tr>
+            <tr data-cat="wait"><td><b>아름다운광고사</b></td><td>충남 천안 · 041-563-1357</td><td><span class="badge b-gray">대기</span></td><td>12/02 새벽 메일 발송, 순차 전화 예정</td></tr>
+            <tr data-cat="wait"><td><b>충주 에이치에스디아이</b></td><td>충북 충주 · 043-852-1004</td><td><span class="badge b-gray">대기</span></td><td>12/02 새벽 메일 발송, 순차 전화 예정</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+function filterTbl(cat,btn){
+  btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('#sbTbl tbody tr').forEach(tr=>{
+    tr.style.display=(cat==='all'||tr.dataset.cat===cat)?'':'none';
+  });
+}
+</script>
+</body>
+</html>

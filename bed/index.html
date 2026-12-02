@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>베드 운송 · 통관 현황 | 경희 토탈 바디 케어</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root{
+      --bg:#f4f5f7; --panel:#ffffff; --line:#e6e8ec; --text:#181a1f; --muted:#6b7280;
+      --accent:#EE5648; --blue:#297CBE; --ok:#16a34a; --warn:#d97706; --bad:#dc2626;
+      --ok-bg:#dcfce7; --warn-bg:#fef3c7; --bad-bg:#fee2e2; --blue-bg:#e0f2fe; --gray-bg:#f3f4f6;
+      --r:14px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+    .layout{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+    .sidebar{background:#111827;color:#e5e7eb;padding:24px 16px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+    .brand{padding:0 8px}
+    .brand .tag{font-size:11px;font-weight:700;color:#fca5a5;letter-spacing:.06em;text-transform:uppercase}
+    .brand h1{font-size:18px;margin:4px 0 0;color:#fff;font-weight:800}
+    .brand p{font-size:12px;color:#9ca3af;margin:4px 0 0}
+    .nav{display:flex;flex-direction:column;gap:4px}
+    .nav a{color:#d1d5db;text-decoration:none;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+    .nav a:hover,.nav a.active{background:rgba(255,255,255,.1);color:#fff}
+    .nav-sep{height:1px;background:rgba(255,255,255,.1);margin:6px 8px}
+    .pill{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.12);color:#f3f4f6}
+    .side-foot{margin-top:auto;padding:12px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px;color:#9ca3af;line-height:1.55}
+    .side-foot b{color:#fff;display:block;margin-bottom:4px}
+    .main{padding:28px 32px 60px;max-width:1240px;width:100%;margin:0 auto}
+    .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px}
+    .head h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+    .head .sub{font-size:13px;color:var(--muted);margin:4px 0 0}
+    .btn{border:1px solid var(--line);background:#fff;color:var(--text);padding:8px 13px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+    .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+    .k-label{font-size:12px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+    .k-val{font-size:22px;font-weight:800;margin:6px 0 2px;letter-spacing:-.02em}
+    .k-desc{font-size:12px;color:var(--muted)}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px}
+    .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+    .card-head h3{margin:0;font-size:17px;font-weight:800}
+    .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+    .b-ok{background:var(--ok-bg);color:var(--ok)}
+    .b-warn{background:var(--warn-bg);color:var(--warn)}
+    .b-bad{background:var(--bad-bg);color:var(--bad)}
+    .b-blue{background:var(--blue-bg);color:var(--blue)}
+    .b-gray{background:var(--gray-bg);color:var(--muted)}
+    .grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+    .spec-box{background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+    .spec-box img{max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto}
+    .kv{display:grid;grid-template-columns:130px 1fr;gap:7px 12px;font-size:13.5px;margin-top:12px}
+    .kv dt{color:var(--muted);font-weight:600}
+    .kv dd{margin:0;font-weight:500}
+    .callout{border-radius:12px;padding:14px 16px;font-size:13.5px;margin-top:12px}
+    .c-warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+    .c-ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+    .c-blue{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+    .filters{display:flex;gap:6px;flex-wrap:wrap}
+    .chip{border:1px solid var(--line);background:#fff;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted)}
+    .chip.on{background:#111827;color:#fff;border-color:#111827}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}
+    th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:10px;border-bottom:1px solid var(--line);background:#fafafa;white-space:nowrap}
+    td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+    tr:last-child td{border-bottom:none}
+    .decision{display:flex;flex-direction:column;gap:10px}
+    .d-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fcfcfd}
+    .d-item b{font-size:14px;display:block;margin-bottom:3px}
+    .d-item span{font-size:13px;color:var(--muted)}
+    @media(max-width:960px){
+      .layout{grid-template-columns:1fr}
+      .sidebar{position:static;height:auto}
+      .kpis{grid-template-columns:repeat(2,1fr)}
+      .grid2{grid-template-columns:1fr}
+      .main{padding:18px 16px 40px}
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="tag">경희 토탈 바디 케어</div>
+      <h1>베드 운송 · 통관</h1>
+      <p>SalonPro AM075 · 13개 포워더</p>
+    </div>
+    <nav class="nav">
+      <a href="#summary" class="active">한눈에 보기 <span class="pill">2026-12-02</span></a>
+      <a href="#customs">통관 입장 비교 <span class="pill">핵심</span></a>
+      <a href="#spec">AM075 스펙 · 공장 <span class="pill">확보</span></a>
+      <a href="#forwarders">포워더 13곳 현황 <span class="pill">6 회신</span></a>
+      <div class="nav-sep"></div>
+      <a href="../signboard/">🪧 간판 견적 페이지로 →</a>
+    </nav>
+    <div class="side-foot">
+      <b>1시간 통합 감시 가동 중</b>
+      Gmail 포워더 · 알리 SalonPro<br>
+      최종 반영: 2026-12-02 13:47
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="head" id="summary">
+      <div>
+        <h2>마사지 베드 운송 · 통관 현황</h2>
+        <p class="sub">SalonPro AM075 ($1,050) · 포트로직스 픽업 재견적 대기 중</p>
+      </div>
+      <div>
+        <a class="btn" href="../signboard/">🪧 간판 정리 페이지 보기</a>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="k-label"><span>선정 모델</span><span class="badge b-ok">스펙 확보</span></div>
+        <div class="k-val">$1,050</div>
+        <div class="k-desc">SalonPro AM075 · 선전행 포함</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label"><span>최저 견적</span><span class="badge b-warn">내일 12/03 만료</span></div>
+        <div class="k-val">316,030원</div>
+        <div class="k-desc">화운글로벌 (VAT 포함 · 1대 가능)</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label"><span>재견적 대기</span><span class="badge b-blue">픽업지 전달</span></div>
+        <div class="k-val">포트로직스</div>
+        <div class="k-desc">공장 주소(528203) 기준 산출 중</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label"><span>포워더 응답</span><span class="badge b-gray">13곳 문의</span></div>
+        <div class="k-val">6곳 회신</div>
+        <div class="k-desc">가능 3 · 조건확인 1 · 초대 1 · 거절 1</div>
+      </div>
+    </div>
+
+    <div class="card" id="customs">
+      <div class="card-head">
+        <h3>통관 입장 비교 &amp; 결정 대기</h3>
+        <span class="badge b-warn">해석 엇갈림</span>
+      </div>
+      <div class="grid2">
+        <div>
+          <div class="callout c-ok" style="margin-top:0">
+            <b>화운글로벌 (12/02 12:42 회신) — 1대 개인통관 가능</b><br>
+            "개인통관 건은 개인사용 목적으로 입고되기 때문에 별도 요건 문제없습니다." (단, 지속 수입 시 KC + 무선 리모컨 전자파 인증 권장)<br>
+            · 견적: <b>316,030원 (VAT 포함, ~12/03)</b> · 내륙 픽업 실비 별도
+          </div>
+          <div class="callout c-warn">
+            <b>포트로직스(12:39) · GPL(09:39) — 영업장용은 1대도 KC/전파법 필요</b><br>
+            다중이용시설(매장) 사용은 개인 자가사용 면제 불가 해석. 전동(전파법)·온열(전기안전인증) 대상 해당 가능성 높음. HS 9402.90-8000(관세 0%·부가세 10%) 재확인 중.
+          </div>
+        </div>
+        <div class="decision">
+          <div class="d-item">
+            <b>1. 포트로직스 픽업 재견적 대기 중</b>
+            <span>12:28 공장 주소(528203) 전달 → 12:39 확인 완료, LCL 재견적 회신 오면 화운과 비교 예정.</span>
+          </div>
+          <div class="d-item">
+            <b>2. 화운글로벌 진행 시 필요 정보</b>
+            <span>1대 개인통관 진행 결정 시 개인통관고유부호(P...), 성함, 연락처, 영동 수령지 전달 필요.</span>
+          </div>
+          <div class="d-item">
+            <b>3. 동풍국제포워더 카톡방 초대</b>
+            <span>전담 카톡방 초대 동의 요청(10:23) — 필요 시 수락 회신 가능.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="spec">
+      <div class="card-head">
+        <h3>SalonPro AM075 스펙 &amp; 공장 픽업 정보</h3>
+        <span class="badge b-ok">12:16 알리 확보</span>
+      </div>
+      <div class="grid2">
+        <div class="spec-box">
+          <img src="img/salonpro-spec.png" alt="SalonPro AM075 스펙시트" />
+          <p style="font-size:12px;color:var(--muted);margin:8px 0 0">판매자 제공 스펙시트 (12/02 11:28 수신)</p>
+        </div>
+        <dl class="kv" style="margin-top:0">
+          <dt>공장 픽업 주소</dt><dd>广东省佛山市南海区九江镇上东开发区 浦京上东高新产业园 (우편번호 <b>528203</b>)</dd>
+          <dt>재질 · 프레임</dt><dd>무용제 PU 가죽 · 고밀도 스펀지 · 금속 철제 프레임</dd>
+          <dt>전압 · 전력</dt><dd><b>AC 100–240V, 50/60Hz · 정격 총전력 280W</b> (한국 플러그/어댑터 포함)</dd>
+          <dt>포장 규격·무게</dt><dd>205 × 85 × 88 cm · <b>120 kg</b> (본체 175×65×60 cm)</dd>
+          <dt>판매가 조건</dt><dd>$1,050 (선전 창고행 포함) · <b>광저우/포산행 착불 약 $30</b></dd>
+          <dt>목재 프레임</dt><dd>외부 목재 프레임·모서리 보호대 추가 <b>$50 별도</b> (ISPM-15 훈증 완료)</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card" id="forwarders">
+      <div class="card-head">
+        <h3>포워더 13곳 문의 &amp; 회신 현황</h3>
+        <div class="filters">
+          <button class="chip on" onclick="filterTbl('all',this)">전체 13</button>
+          <button class="chip" onclick="filterTbl('replied',this)">회신 6</button>
+          <button class="chip" onclick="filterTbl('wait',this)">대기 7</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="fwTbl">
+          <thead>
+            <tr><th>업체</th><th>상태</th><th>견적 / 조건</th><th>핵심 내용</th></tr>
+          </thead>
+          <tbody>
+            <tr data-cat="replied">
+              <td><b>화운글로벌 (화운물류)</b><br><span style="font-size:12px;color:var(--muted)">hwaun@hwaun.com</span></td>
+              <td><span class="badge b-ok">12:42 회신</span></td>
+              <td><b>316,030원</b> (VAT 포함)<br><span style="font-size:12px;color:var(--warn)">~12/03 만료</span></td>
+              <td>1대 개인통관 문제없음 (지속 수입 시 KC·무선 전자파 권장). 픽업·입고 모두 가능, 중국 내륙 실비.</td>
+            </tr>
+            <tr data-cat="replied">
+              <td><b>포트로직스</b><br><span style="font-size:12px;color:var(--muted)">elly@portlogics.com</span></td>
+              <td><span class="badge b-blue">재견적 중</span></td>
+              <td><b>663,571원</b> (VAT 별도)<br><span style="font-size:12px;color:var(--muted)">픽업 포함 산출 중</span></td>
+              <td>공장 주소(528203) 확인 완료. 영업장 사용은 1대도 KC 생략 불가 입장 + HS 9402.90-8000 재체크 중.</td>
+            </tr>
+            <tr data-cat="replied">
+              <td><b>글로벌파트너로지스틱스 (GPL)</b><br><span style="font-size:12px;color:var(--muted)">seoul@gplogix.com</span></td>
+              <td><span class="badge b-warn">09:39 회신</span></td>
+              <td>관세사 검토 완료</td>
+              <td>HS 9402.90-8000(관세 0%·부가세 10%). 온열·전동 베드는 KC·전파법 대상(매장 사용 면제 불가).</td>
+            </tr>
+            <tr data-cat="replied">
+              <td><b>J&amp;M Trading (JMTC)</b><br><span style="font-size:12px;color:var(--muted)">kimhyunseong@jmtc.kr</span></td>
+              <td><span class="badge b-ok">회신</span></td>
+              <td>세금 별도</td>
+              <td>개인화물 해상택배 가능. 상세 견적 미정.</td>
+            </tr>
+            <tr data-cat="replied">
+              <td><b>동풍국제포워더</b><br><span style="font-size:12px;color:var(--muted)">zofinorbit@gmail.com</span></td>
+              <td><span class="badge b-blue">10:23 회신</span></td>
+              <td>카톡방 초대 대기</td>
+              <td>전담 카톡방 초대 동의 요청 중.</td>
+            </tr>
+            <tr data-cat="replied">
+              <td><b>KWL</b><br><span style="font-size:12px;color:var(--muted)">kwl@kwlogis.com</span></td>
+              <td><span class="badge b-bad">불가</span></td>
+              <td>-</td>
+              <td>법인 사업자만 가능 (개인·개업 전 불가).</td>
+            </tr>
+            <tr data-cat="wait"><td><b>파인로직스</b> (pinelogix@naver.com)</td><td><span class="badge b-gray">대기</span></td><td>-</td><td>12/01 17:04 발송</td></tr>
+            <tr data-cat="wait"><td><b>지나글로벌</b> (ginaglobal@naver.com)</td><td><span class="badge b-gray">대기</span></td><td>-</td><td>12/01 17:04 발송</td></tr>
+            <tr data-cat="wait"><td><b>시노트랜스</b> (sinotrans@sinotrans.co.kr)</td><td><span class="badge b-gray">대기</span></td><td>-</td><td>12/01 17:04 발송</td></tr>
+            <tr data-cat="wait"><td><b>에이지데이</b> (agday@agday.co.kr)</td><td><span class="badge b-gray">대기</span></td><td>-</td><td>12/01 17:04 발송</td></tr>
+            <tr data-cat="wait"><td><b>다올로지스틱스</b> (daol@daollogis.com)</td><td><span class="badge b-gray">대기</span></td><td>-</td><td>12/01 17:04 발송</td></tr>
+            <tr data-cat="wait"><td><b>한중물류</b> (hj@hjlogis.co.kr)</td><td><span class="badge b-gray">대기</span></td><td>-</td><td>12/01 17:04 발송</td></tr>
+            <tr data-cat="wait"><td><b>유니트랜스</b> (unitrans@unitrans.co.kr)</td><td><span class="badge b-gray">대기</span></td><td>-</td><td>12/01 17:04 발송</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+function filterTbl(cat,btn){
+  btn.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('#fwTbl tbody tr').forEach(tr=>{
+    tr.style.display=(cat==='all'||tr.dataset.cat===cat)?'':'none';
+  });
+}
+</script>
+</body>
+</html>
