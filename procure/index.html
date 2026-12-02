@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>베드 · 포워더 · 간판 진행 대시보드</title>
+<meta name="description" content="경희 토탈 바디 케어 — 전동 마사지 베드, 포워더 13곳, 간판 15곳 실시간 진행 현황 대시보드">
+<style>
+  :root{
+    --bg:#f8fafc;
+    --surface:#ffffff;
+    --surface-2:#f1f5f9;
+    --ink:#0f172a;
+    --ink-2:#334155;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --brand:#2563eb;
+    --brand-soft:#eff6ff;
+    --ok:#15803d;
+    --ok-soft:#f0fdf4;
+    --ok-line:#bbf7d0;
+    --warn:#b91c1c;
+    --warn-soft:#fef2f2;
+    --warn-line:#fecaca;
+    --amber:#b45309;
+    --amber-soft:#fffbeb;
+    --amber-line:#fde68a;
+    --slate-soft:#f1f5f9;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 4px 16px rgba(15,23,42,.04);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+    font-size:15px;
+    line-height:1.58;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+
+  /* Layout */
+  .shell{display:flex;min-height:100vh}
+  .sidebar{
+    width:236px;flex-shrink:0;
+    background:var(--surface);
+    border-right:1px solid var(--line);
+    padding:22px 14px;
+    position:sticky;top:0;height:100vh;
+    display:flex;flex-direction:column;gap:20px;
+  }
+  .brand{padding:0 10px}
+  .brand-tag{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:700;letter-spacing:.04em;
+    color:var(--brand);background:var(--brand-soft);
+    padding:3px 9px;border-radius:999px;margin-bottom:8px;
+  }
+  .brand h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .brand p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .nav a{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:9px 12px;border-radius:10px;
+    color:var(--ink-2);text-decoration:none;font-size:13.5px;font-weight:600;
+    transition:background .15s,color .15s;
+  }
+  .nav a:hover{background:var(--surface-2);color:var(--ink)}
+  .nav a.active{background:var(--brand-soft);color:var(--brand)}
+  .nav .cnt{
+    font-size:11.5px;font-weight:700;
+    padding:1px 7px;border-radius:999px;
+    background:var(--surface-2);color:var(--muted);
+  }
+  .nav a.active .cnt{background:#dbeafe;color:var(--brand)}
+
+  .side-foot{
+    margin-top:auto;padding:12px;border-radius:12px;
+    background:var(--surface-2);font-size:12px;color:var(--ink-2);
+  }
+  .side-foot b{display:block;color:var(--ink);margin-bottom:2px}
+
+  .main{flex:1;min-width:0;padding:24px 28px 64px;max-width:1180px}
+
+  /* Topbar (Mobile + Header) */
+  .header{
+    display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;
+    margin-bottom:20px;
+  }
+  .header h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .header .sub{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  .live-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--surface);border:1px solid var(--line);
+    padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink-2);
+    box-shadow:var(--shadow);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+
+  .mobile-tabs{
+    display:none;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mobile-tabs a{
+    white-space:nowrap;text-decoration:none;font-size:13px;font-weight:600;
+    padding:7px 12px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--line);color:var(--ink-2);
+  }
+
+  /* KPI Grid */
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+  .kpi{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);
+  }
+  .kpi .k-label{font-size:12px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  .kpi .k-val{font-size:22px;font-weight:800;margin:8px 0 4px;letter-spacing:-.02em}
+  .kpi .k-desc{font-size:12px;color:var(--ink-2)}
+
+  /* Section & Card */
+  .section{margin-bottom:26px}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .sec-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.015em}
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .card-pad{padding:18px 20px}
+
+  .grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+
+  /* Badges */
+  .badge{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;
+    border:1px solid transparent;white-space:nowrap;
+  }
+  .b-ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line)}
+  .b-warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+  .b-amber{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
+  .b-blue{background:var(--brand-soft);color:var(--brand);border-color:#bfdbfe}
+  .b-slate{background:var(--slate-soft);color:var(--muted);border-color:var(--line)}
+
+  /* Key-Value list */
+  .kv{display:grid;grid-template-columns:120px 1fr;gap:10px 14px;font-size:13.5px}
+  .kv dt{color:var(--muted);font-weight:600}
+  .kv dd{margin:0;color:var(--ink);font-weight:500}
+  .code-box{
+    display:inline-block;background:var(--surface-2);border:1px solid var(--line);
+    padding:4px 8px;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12.5px;word-break:break-all;
+  }
+
+  /* Callout */
+  .callout{
+    border-radius:12px;padding:13px 15px;font-size:13.5px;
+    border:1px solid var(--warn-line);background:var(--warn-soft);color:#7f1d1d;
+  }
+  .callout b{display:block;margin-bottom:4px;color:var(--warn)}
+  .callout.info{
+    border-color:#bfdbfe;background:var(--brand-soft);color:#1e3a8a;
+  }
+  .callout.info b{color:var(--brand)}
+
+  /* Filter tabs */
+  .filters{display:flex;flex-wrap:wrap;gap:6px}
+  .f-btn{
+    appearance:none;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink-2);font-size:12.5px;font-weight:600;
+    padding:5px 11px;border-radius:999px;cursor:pointer;
+  }
+  .f-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* Table */
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{
+    text-align:left;font-size:12px;font-weight:700;color:var(--muted);
+    background:var(--surface-2);padding:10px 14px;border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  td{
+    padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;
+  }
+  tr:last-child td{border-bottom:none}
+  tr.hidden{display:none}
+
+  /* Spec image */
+  .spec-img{
+    width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;
+    background:#fff;
+  }
+
+  /* Checklist */
+  .todo-list{display:flex;flex-direction:column;gap:10px}
+  .todo{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    padding:13px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);
+  }
+  .todo b{display:block;font-size:14px;margin-bottom:2px}
+  .todo span{font-size:12.5px;color:var(--muted)}
+
+  @media (max-width:960px){
+    .sidebar{display:none}
+    .mobile-tabs{display:flex}
+    .main{padding:18px 16px 56px}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-2{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .kv{grid-template-columns:1fr;gap:4px}
+    .kv dt{margin-top:6px}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-tag">D-48 · 실시간 현황</div>
+      <h1>설비 · 간판 진행판</h1>
+      <p>경희 토탈 바디 케어</p>
+    </div>
+    <nav class="nav">
+      <a href="#overview" class="active"><span>요약 · 결정 대기</span><span class="cnt">3</span></a>
+      <a href="#bed"><span>전동 베드 (SalonPro)</span><span class="cnt">확보</span></a>
+      <a href="#forwarders"><span>포워더 현황</span><span class="cnt">13</span></a>
+      <a href="#signboard"><span>간판 견적 현황</span><span class="cnt">15</span></a>
+    </nav>
+    <div class="side-foot">
+      <b>1시간 통합 감시 가동 중</b>
+      알리 · Gmail 포워더 · Naver 간판<br>
+      최종 반영: 2026-12-02 12:27
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="mobile-tabs">
+      <a href="#overview">요약 · 결정</a>
+      <a href="#bed">전동 베드</a>
+      <a href="#forwarders">포워더 13곳</a>
+      <a href="#signboard">간판 15곳</a>
+    </div>
+
+    <div class="header" id="overview">
+      <div>
+        <h2>베드 · 포워더 · 간판 진행 현황</h2>
+        <p class="sub">2026-12-02 12:27 기준 · 변동사항 발생 시 노션 및 본 페이지에 반영</p>
+      </div>
+      <div class="live-pill"><span class="dot"></span>오늘 1시간 간격 자동 확인 중</div>
+    </div>
+
+    <!-- KPI -->
+    <div class="kpis">
+      <div class="kpi">
+        <div class="k-label"><span>SalonPro AM075</span><span class="badge b-ok">정보 확보</span></div>
+        <div class="k-val">$1,050</div>
+        <div class="k-desc">공장 주소(528203)·스펙시트 확보</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label"><span>포워더 13곳</span><span class="badge b-blue">6곳 회신</span></div>
+        <div class="k-val">2곳 재답변</div>
+        <div class="k-desc">포트로직스·화운글로벌 메일 발송</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label"><span>간판 15곳</span><span class="badge b-amber">1곳 회신</span></div>
+        <div class="k-val">1 / 15</div>
+        <div class="k-desc">대전 디팀 회신 · 1곳 반송 · 13곳 대기</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label"><span>최대 리스크</span><span class="badge b-warn">확인 중</span></div>
+        <div class="k-val">KC · 전파법</div>
+        <div class="k-desc">매장용 전동·온열 면제 불가 경고</div>
+      </div>
+    </div>
+
+    <!-- Action Needed -->
+    <section class="section">
+      <div class="sec-head">
+        <h3>지금 확인이 필요한 결정 3가지</h3>
+      </div>
+      <div class="todo-list">
+        <div class="todo">
+          <div>
+            <b>1. 동풍국제포워더 카톡방 초대 수락 여부</b>
+            <span>12/02 10:23 회신 — 연락처로 전담 카톡방 초대 동의 요청 중</span>
+          </div>
+          <span class="badge b-amber">결정 대기</span>
+        </div>
+        <div class="todo">
+          <div>
+            <b>2. 화운글로벌 견적(316,030원) 유효기간 내 통관 확인</b>
+            <span>견적 유효기간 12/03 만료 · 방금 보낸 스펙시트 기준 매장/개인통관 최종 가능 여부 대기</span>
+          </div>
+          <span class="badge b-blue">회신 대기</span>
+        </div>
+        <div class="todo">
+          <div>
+            <b>3. 간판 '디팀' 회신용 사이즈·문구 확정</b>
+            <span>사이즈·확정 문구 수량 요청 (출장 실측 시 스카이·출장비 별도) · 미회신 13곳 전화/폼 전환 여부</span>
+          </div>
+          <span class="badge b-amber">결정 대기</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bed & Spec -->
+    <section class="section" id="bed">
+      <div class="sec-head">
+        <h3>전동 마사지 베드 (SalonPro AM075)</h3>
+        <span class="badge b-ok">12/02 11:28 판매자 회신 완료</span>
+      </div>
+      <div class="grid-2">
+        <div class="card card-pad">
+          <dl class="kv">
+            <dt>공장 픽업 주소</dt>
+            <dd>
+              <span class="code-box">广东省佛山市南海区九江镇上东开发区 浦京上东高新产业园 (528203)</span>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px">광둥성 포산시 난하이구 지우장진 상동개발구 · 광저우항 인근</div>
+            </dd>
+            <dt>가격 · 내륙운임</dt>
+            <dd><b>$1,050</b> (선전 창고행 포함) · 광저우/포산 창고행 착불 약 <b>$30</b> 별도</dd>
+            <dt>포장 · 중량</dt>
+            <dd><b>205 × 85 × 88 cm · 120 kg</b> · 목재 프레임/보호대(ISPM-15) 추가 시 <b>$50</b></dd>
+            <dt>재질 · 기능</dt>
+            <dd>무용제 PU 가죽, 고밀도 스펀지, 금속 프레임 / 전동 승강·등·다리, 항온 온열, LED 무드등</dd>
+            <dt>전기 사양</dt>
+            <dd><b>AC 100–240V, 50/60Hz · 정격 총전력 280W</b></dd>
+          </dl>
+          <div class="callout" style="margin-top:16px">
+            <b>⚠️ GPL 관세사 통관 경고 (12/02 09:39)</b>
+            HS 9402.90-8000(관세 0%·부가세 10%)이나, 온열·전동 사양으로 KC 전기안전인증 및 전파법 적합등록 대상입니다. <b>다중이용시설(매장) 사용 시 개인 자가사용 면제가 불가</b>하다는 검토 의견이 왔습니다.
+          </div>
+        </div>
+        <div class="card card-pad">
+          <div style="font-size:13px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between">
+            <span>판매자 제공 원본 스펙시트</span>
+            <span style="color:var(--muted);font-weight:500">12/02 확보</span>
+          </div>
+          <a href="img/salonpro-spec.png" target="_blank" rel="noopener">
+            <img class="spec-img" src="img/salonpro-spec.png" alt="SalonPro AM075 스펙시트">
+          </a>
+          <p style="margin:10px 0 0;font-size:12px;color:var(--muted)">
+            이미지를 누르면 원본 크기로 열립니다. 화운글로벌 메일 회신 시 본 이미지를 첨부해 전송했습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forwarders -->
+    <section class="section" id="forwarders">
+      <div class="sec-head">
+        <h3>포워더 13곳 견적 · 통관 현황</h3>
+        <div class="filters" id="fwd-filters">
+          <button class="f-btn active" data-filter="all">전체 (13)</button>
+          <button class="f-btn" data-filter="replied">회신 (6)</button>
+          <button class="f-btn" data-filter="waiting">대기 (7)</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>업체명</th>
+                <th>상태</th>
+                <th>견적 / 조건</th>
+                <th>핵심 내용 · 다음 단계</th>
+              </tr>
+            </thead>
+            <tbody id="fwd-body">
+              <tr data-cat="replied">
+                <td><b>화운글로벌 (화운물류)</b><br><span style="font-size:12px;color:var(--muted)">hwaun@hwaun.com</span></td>
+                <td><span class="badge b-blue">재답변 발송</span></td>
+                <td><b>316,030원</b> (VAT 포함)<br><span style="font-size:12px;color:var(--warn)">유효기간 12/03 만료</span></td>
+                <td>개인통관 가능 답변 후 스펙·카탈로그 요청 → <b>스펙시트+픽업주소 회신 발송 완료</b> (매장용 통관 가능 여부 확인 대기)</td>
+              </tr>
+              <tr data-cat="replied">
+                <td><b>포트로직스</b><br><span style="font-size:12px;color:var(--muted)">elly@portlogics.com</span></td>
+                <td><span class="badge b-blue">재답변 발송</span></td>
+                <td><b>663,571원</b> (VAT 별도)<br><span style="font-size:12px;color:var(--muted)">포산→인천 LCL 기준</span></td>
+                <td>정확한 견적용 픽업지 주소 요청 → <b>공장 픽업 주소(528203) 회신 발송 완료</b></td>
+              </tr>
+              <tr data-cat="replied">
+                <td><b>GPL (글로벌파트너)</b><br><span style="font-size:12px;color:var(--muted)">seoul@gplogix.com</span></td>
+                <td><span class="badge b-warn">통관 경고</span></td>
+                <td>관세 0% · 부가세 10%<br><span style="font-size:12px;color:var(--muted)">HS 9402.90-8000</span></td>
+                <td>관세사 검토: <b>매장용 온열·전동 베드는 KC·전파법 자가사용 면제 불가</b> 의견 회신</td>
+              </tr>
+              <tr data-cat="replied">
+                <td><b>동풍국제포워더</b><br><span style="font-size:12px;color:var(--muted)">zofinorbit@gmail.com</span></td>
+                <td><span class="badge b-amber">수락 대기</span></td>
+                <td>견적 전</td>
+                <td>전담 카톡방 초대 동의 요청 (수락 여부 결정 대기)</td>
+              </tr>
+              <tr data-cat="replied">
+                <td><b>J&amp;M Trading (JMTC)</b></td>
+                <td><span class="badge b-ok">회신 완료</span></td>
+                <td>해상택배 가능 (세금 별도)</td>
+                <td>개인화물 해상택배 진행 가능 안내</td>
+              </tr>
+              <tr data-cat="replied">
+                <td><b>KWL</b></td>
+                <td><span class="badge b-slate">진행 불가</span></td>
+                <td>-</td>
+                <td>법인 사업자만 진행 가능 (거절)</td>
+              </tr>
+              <tr data-cat="waiting">
+                <td><b>미회신 포워더 7곳</b></td>
+                <td><span class="badge b-slate">회신 대기</span></td>
+                <td>-</td>
+                <td>오늘 1시간 간격 Gmail 확인 중 (추가 답장 도착 시 즉시 업데이트)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signboard -->
+    <section class="section" id="signboard">
+      <div class="sec-head">
+        <h3>간판 업체 15곳 견적 현황</h3>
+        <span class="badge b-amber">회신 1 · 반송 1 · 대기 13</span>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>업체 / 구분</th>
+                <th>상태</th>
+                <th>내용 · 메모</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>대전 디팀</b><br><span style="font-size:12px;color:var(--muted)">d_team@naver.com · 070-8888-0770</span></td>
+                <td><span class="badge b-ok">첫 회신 (09:45)</span></td>
+                <td>간판 사이즈(출장 실측 시 스카이·출장비 별도) 및 채널 간판 확정 문구 수량 요청</td>
+              </tr>
+              <tr>
+                <td><b>충주해피광고</b><br><span style="font-size:12px;color:var(--muted)">gampanman@naver.com</span></td>
+                <td><span class="badge b-warn">메일 반송</span></td>
+                <td>이메일 수신 불가 반송 — <b>043-855-3044</b> 전화 문의만 가능</td>
+              </tr>
+              <tr>
+                <td><b>기타 발송 13곳</b><br><span style="font-size:12px;color:var(--muted)">11/30 3곳 + 12/02 새벽 10곳</span></td>
+                <td><span class="badge b-slate">회신 대기</span></td>
+                <td>Naver Mail 1시간 간격 확인 중 (필요 시 전화·홈페이지 폼 접수 전환)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const btns = document.querySelectorAll('#fwd-filters .f-btn');
+  const rows = document.querySelectorAll('#fwd-body tr');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      rows.forEach(r => {
+        r.classList.toggle('hidden', f !== 'all' && r.dataset.cat !== f);
+      });
+    });
+  });
+
+  const navLinks = document.querySelectorAll('.nav a');
+  navLinks.forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
